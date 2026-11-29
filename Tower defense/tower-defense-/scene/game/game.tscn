@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ba36ypvnmd8u8" path="res://scene/ui/emplacement.tscn" id="4_82mss"]
 [ext_resource type="PackedScene" uid="uid://ptalu6hpdavq" path="res://scene/game/wave.tscn" id="5_5nn1g"]
 [ext_resource type="PackedScene" uid="uid://d2jxu77ls6o8t" path="res://scene/game/Degat.tscn" id="5_tr56l"]
+[ext_resource type="AudioStream" uid="uid://dkhgv7iv6v1cv" path="res://scene/music/musique_desert.mp3" id="8_cirq1"]
 
 [sub_resource type="Curve2D" id="Curve2D_pw1yp"]
 _data = {
@@ -65,3 +66,8 @@ offset_bottom = 400.0
 
 [node name="Degat" parent="." unique_id=1010962683 instance=ExtResource("5_tr56l")]
 position = Vector2(1869, 372)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1376048341]
+stream = ExtResource("8_cirq1")
+autoplay = true
+parameters/looping = true

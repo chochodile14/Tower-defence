@@ -1,5 +1,5 @@
 extends Area2D
-var life =15+Global.wave ** 2 /2
+@onready var life =15+Global.wave ** 4
 var fini := false
 var vitesse := 300.0
 var facteur := 1.0
@@ -9,6 +9,7 @@ var flash_tween :Tween
 @onready var animation : AnimatedSprite2D = $AnimatedSprite2D
 signal dead
 func _ready() -> void:
+	print(life)
 	add_to_group("ennemis")
 
 func _ralentir(f:float , duree: float):

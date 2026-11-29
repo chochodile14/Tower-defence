@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://d3kcy8kn8soiu"]
+
+[ext_resource type="Script" uid="uid://bvjjtannhdmkw" path="res://scene/script/projectil_light.gd" id="1_ihmtk"]
+[ext_resource type="Texture2D" uid="uid://cgcv4243niljj" path="res://scene/asset/projectile/sprite-sheet.png" id="2_ihmtk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5m81"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(0, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pygy"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(96, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4biwn"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(192, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyvod"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(288, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tctfb"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(384, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ye5ts"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(480, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhj5l"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(576, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uruto"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(672, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_811pg"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(0, 128, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r53y3"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(96, 128, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eeats"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(192, 128, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r4a3"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(288, 128, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rnns1"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(384, 128, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5lff"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(480, 128, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uu2k4"]
+atlas = ExtResource("2_ihmtk")
+region = Rect2(576, 128, 96, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5m81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pygy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4biwn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kyvod")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tctfb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ye5ts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhj5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uruto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_811pg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r53y3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eeats")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7r4a3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rnns1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5lff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uu2k4")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 13.0
+}]
+
+[node name="projectil_light" type="Node2D" unique_id=1622100804]
+script = ExtResource("1_ihmtk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1710189855]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"attack"
+frame = 10
+frame_progress = 0.9867548

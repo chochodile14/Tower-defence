@@ -4,10 +4,10 @@ func _ready() -> void:
 
 
 func _on_restart_pressed() -> void:
-	Global.life = 5
+	Global.life = 10
 	Global.wave = 0
-	Global.max_wave = 10
-	Global.gold = 50
+	Global.max_wave = 7
+	Global.gold = 80
 	get_tree().change_scene_to_file("res://scene/game/game.tscn")
 
 

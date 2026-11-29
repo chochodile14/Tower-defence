@@ -3,10 +3,19 @@ extends Node2D
 var prix_amelio = 10
 enum Type {SOLO,ZONE,RALENTI}
 var type = Type.RALENTI
+const MAX_ECLAIRS := 5
+const MAX_MAGICAL := 1
+const MAX_BOMBER := 1
+var eclairs: Array = []
+var Magicals: Array = []
+var Bomber: Array = []
 @export var degats := 5
-@onready var sprit : Sprite2D = $Archer
+@onready var sprit : AnimatedSprite2D = $AnimatedSprite2D
 @onready var portee: Area2D = $Portee
 @onready var cadence: Timer = $Timer
+const magical := preload("res://scene/projectil/magic_projectile.tscn")
+const bomber := preload("res://scene/projectil/projectile_bombe.tscn")
+const light := preload("res://scene/projectil/projectil_light.tscn")
 const NIVEAU_MAX := 3
 var niveau := 0
 var niveau_futur = niveau +1
@@ -18,14 +27,14 @@ func _ready() -> void:
 	add_to_group("tour")
 	match type :
 		Type.SOLO: 
-			sprit.modulate = Color.RED
-			degats = 7
+			sprit.play("Archer")
+			degats = 14
 		Type.ZONE: 
-			sprit.modulate = Color.ORANGE
-			degats = 5
+			sprit.play("Bomber")
+			degats = 8
 		Type.RALENTI: 
-			sprit.modulate = Color.LIGHT_BLUE
-			degats = 3
+			sprit.play("Light")
+			degats = 1.5
 
 func _tirer() -> void:
 	var cible = _enemis_en_portee()
@@ -34,13 +43,40 @@ func _tirer() -> void:
 	match type:
 		Type.SOLO:
 			cible[0].take_dammage(degats)
+			var magicals := magical.instantiate()
+			add_child(magicals)
+			magicals.launch(global_position,cible[0].global_position)
+			Magicals.append(magicals)
+			Magicals = Magicals.filter(func(e): return is_instance_valid(e))
+			while Magicals.size() > MAX_MAGICAL:
+				var vieux = Magicals.pop_front()
+				if is_instance_valid(vieux):
+					vieux.queue_free()
 		Type.ZONE:
 			for c in cible:
 				c.take_dammage(degats)
+				var bombers:= bomber.instantiate()
+				add_child(bombers)
+				bombers.launch(global_position,c.global_position)
+				Bomber.append(bombers)
+				Bomber = Bomber.filter(func(e): return is_instance_valid(e))
+				while Bomber.size() > MAX_BOMBER:
+					var vieux = Bomber.pop_front()
+					if is_instance_valid(vieux):
+						vieux.queue_free()
 		Type.RALENTI:
 			cible[0].take_dammage(degats)
 			for c in cible:
-				c._ralentir(facteur_ralenti,2.0)
+				c._ralentir(facteur_ralenti, 2.0)
+				var eclaire := light.instantiate()
+				add_child(eclaire)
+				eclaire.launch(c.global_position)
+				eclairs.append(eclaire)   
+				eclairs = eclairs.filter(func(e): return is_instance_valid(e))
+				while eclairs.size() > MAX_ECLAIRS:
+					var vieux = eclairs.pop_front()
+					if is_instance_valid(vieux):
+						vieux.queue_free()
 
 #	print("tick | zones: ", portee.get_overlapping_areas(), " | corps: ", portee.get_overlapping_bodies())
 

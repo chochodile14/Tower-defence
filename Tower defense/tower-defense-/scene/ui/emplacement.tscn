@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ba36ypvnmd8u8"]
 
 [ext_resource type="Script" uid="uid://bqlfusnrar1xj" path="res://scene/script/emplacement.gd" id="1_7re4x"]
-[ext_resource type="Script" path="res://scene/script/panel_fond.gd" id="2_fond"]
+[ext_resource type="Script" uid="uid://dv77vsiyo5gad" path="res://scene/script/panel_fond.gd" id="2_fond"]
 
 [node name="Emplacement" type="Button" unique_id=1821445781]
 offset_right = 53.0

@@ -1,7 +1,7 @@
 extends Node
 @onready var wave : int = 0
 @onready var max_wave: int = 7
-@onready var gold = 50
+@onready var gold = 80
 @onready var life = 10#juste pour les test normalment =10
 @onready var mob_in_wave = 0
 # Called when the node enters the scene tree for the first time.

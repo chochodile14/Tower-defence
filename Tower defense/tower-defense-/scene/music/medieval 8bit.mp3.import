@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dmo3it4r43pt1"
+path="res://.godot/imported/medieval 8bit.mp3-4e56e3ded42a54c49ef61cc3a87f3a37.mp3str"
+
+[deps]
+
+source_file="res://scene/music/medieval 8bit.mp3"
+dest_files=["res://.godot/imported/medieval 8bit.mp3-4e56e3ded42a54c49ef61cc3a87f3a37.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
