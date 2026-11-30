@@ -34,15 +34,13 @@ func _intro() -> void:
 	%Voile.color.a = 1.0
 	%Filet.scale.x = 0.0
 	%Losange.scale = Vector2.ZERO
-	%Plaque.modulate.a = 0.0
 	for b in _boutons:
 		b.modulate.a = 0.0
 
 	# Les tailles ne sont connues qu'après la première mise en page.
 	await get_tree().process_frame
-	for c in [%Filet, %Losange, %Plaque] + _boutons:
+	for c in [%Filet, %Losange] + _boutons:
 		c.pivot_offset = c.size / 2.0
-	%Plaque.scale = Vector2(0.94, 0.94)
 	for b in _boutons:
 		b.scale = Vector2(0.88, 0.88)
 
@@ -52,9 +50,6 @@ func _intro() -> void:
 	t.tween_property(%Filet, "scale:x", 1.0, 0.55).set_delay(0.2) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	t.tween_property(%Losange, "scale", Vector2.ONE, 0.4).set_delay(0.45) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	t.tween_property(%Plaque, "modulate:a", 1.0, 0.5).set_delay(0.5)
-	t.tween_property(%Plaque, "scale", Vector2.ONE, 0.6).set_delay(0.5) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	for i in _boutons.size():
 		var b: Button = _boutons[i]
