@@ -16,7 +16,7 @@ var Bomber: Array = []
 const magical := preload("res://scene/projectil/magic_projectile.tscn")
 const bomber := preload("res://scene/projectil/projectile_bombe.tscn")
 const light := preload("res://scene/projectil/projectil_light.tscn")
-const NIVEAU_MAX := 3
+const NIVEAU_MAX := 5
 var niveau := 0
 var niveau_futur = niveau +1
 var facteur_ralenti := 0.4
@@ -144,3 +144,6 @@ func texte_prix() -> String:
 	if niveau >= NIVEAU_MAX:
 		return ""
 	return "Prix: %d" % prix_amelio
+
+func valeur_prix_amelio():
+	return prix_amelio

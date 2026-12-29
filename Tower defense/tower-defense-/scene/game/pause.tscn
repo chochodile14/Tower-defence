@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ofo3uuik883q"]
+
+[ext_resource type="Script" uid="uid://bvju5e232n5sn" path="res://scene/script/pause.gd" id="1_eewvv"]
+
+[node name="Pause" type="Button" unique_id=975355519]
+offset_right = 86.85714
+offset_bottom = 38.0
+script = ExtResource("1_eewvv")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

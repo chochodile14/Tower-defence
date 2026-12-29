@@ -7,7 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://ba36ypvnmd8u8" path="res://scene/ui/emplacement.tscn" id="4_82mss"]
 [ext_resource type="PackedScene" uid="uid://ptalu6hpdavq" path="res://scene/game/wave.tscn" id="5_5nn1g"]
 [ext_resource type="PackedScene" uid="uid://d2jxu77ls6o8t" path="res://scene/game/Degat.tscn" id="5_tr56l"]
+[ext_resource type="PackedScene" uid="uid://dtb72a25kkcdj" path="res://scene/game/speed.tscn" id="6_7d2hf"]
+[ext_resource type="PackedScene" uid="uid://ofo3uuik883q" path="res://scene/game/pause.tscn" id="7_c7fbu"]
 [ext_resource type="AudioStream" uid="uid://dkhgv7iv6v1cv" path="res://scene/music/musique_desert.mp3" id="8_cirq1"]
+[ext_resource type="PackedScene" uid="uid://dbgd6qop3rlw1" path="res://scene/game/tutoriel.tscn" id="11_8u7u6"]
 
 [sub_resource type="Curve2D" id="Curve2D_pw1yp"]
 _data = {
@@ -40,29 +43,53 @@ position = Vector2(1126, 81)
 [node name="wave" parent="CanvasModulate" unique_id=2001322087 instance=ExtResource("5_5nn1g")]
 position = Vector2(1368, 80)
 
+[node name="Speed" parent="CanvasModulate" unique_id=1726924297 instance=ExtResource("6_7d2hf")]
+offset_left = 91.0
+offset_top = 71.0
+offset_right = 123.0
+offset_bottom = 85.0
+
+[node name="Pause" parent="CanvasModulate" unique_id=975355519 instance=ExtResource("7_c7fbu")]
+offset_left = 207.0
+offset_top = 72.0
+offset_right = 239.0
+offset_bottom = 86.0
+
 [node name="Emplacement" parent="." unique_id=1821445781 instance=ExtResource("4_82mss")]
-offset_left = 726.0
-offset_top = 149.0
-offset_right = 779.0
-offset_bottom = 202.0
+offset_left = 968.0
+offset_top = 178.0
+offset_right = 1021.0
+offset_bottom = 236.0
 
 [node name="Emplacement2" parent="." unique_id=831041853 instance=ExtResource("4_82mss")]
-offset_left = 516.0
-offset_top = 358.0
-offset_right = 569.0
-offset_bottom = 411.0
+offset_left = 801.0
+offset_top = 495.0
+offset_right = 854.0
+offset_bottom = 553.0
 
 [node name="Emplacement3" parent="." unique_id=929163011 instance=ExtResource("4_82mss")]
-offset_left = 323.0
-offset_top = 146.0
-offset_right = 376.0
-offset_bottom = 199.0
+offset_left = 420.0
+offset_top = 138.0
+offset_right = 473.0
+offset_bottom = 196.0
 
 [node name="Emplacement4" parent="." unique_id=26901734 instance=ExtResource("4_82mss")]
-offset_left = 52.0
-offset_top = 347.0
-offset_right = 105.0
-offset_bottom = 400.0
+offset_left = 224.0
+offset_top = 365.0
+offset_right = 277.0
+offset_bottom = 423.0
+
+[node name="Emplacement5" parent="." unique_id=1890520458 instance=ExtResource("4_82mss")]
+offset_left = 1241.0
+offset_top = 442.0
+offset_right = 1294.0
+offset_bottom = 500.0
+
+[node name="Emplacement6" parent="." unique_id=1035632731 instance=ExtResource("4_82mss")]
+offset_left = 1554.0
+offset_top = 206.0
+offset_right = 1607.0
+offset_bottom = 264.0
 
 [node name="Degat" parent="." unique_id=1010962683 instance=ExtResource("5_tr56l")]
 position = Vector2(1869, 372)
@@ -71,3 +98,5 @@ position = Vector2(1869, 372)
 stream = ExtResource("8_cirq1")
 autoplay = true
 parameters/looping = true
+
+[node name="Tutoriel" parent="." unique_id=2089105222 instance=ExtResource("11_8u7u6")]

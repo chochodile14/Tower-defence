@@ -65,5 +65,26 @@ text = "Upgrade"
 layout_mode = 2
 theme_type_variation = &"GoldLabel"
 
+[node name="PanelPrice" type="VBoxContainer" parent="." unique_id=1543646495]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 8.0
+offset_right = 379.0
+offset_bottom = 159.0
+
+[node name="light" type="Label" parent="PanelPrice" unique_id=1919400256]
+layout_mode = 2
+text = "35Or"
+
+[node name="bomber" type="Label" parent="PanelPrice" unique_id=399642568]
+layout_mode = 2
+size_flags_vertical = 22
+text = "40Or"
+
+[node name="archer" type="Label" parent="PanelPrice" unique_id=744313694]
+layout_mode = 2
+size_flags_vertical = 10
+text = "25Or"
+
 [connection signal="pressed" from="." to="." method="_on_pressed"]
 [connection signal="pressed" from="PanelUpgrade/Amelio" to="." method="_on_amelio_pressed"]

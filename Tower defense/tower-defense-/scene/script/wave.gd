@@ -6,4 +6,4 @@ extends Node2D
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	Wave_in.text = str(Global.wave)
-	Wave_max.text = str(Global.max_wave)
+	Wave_max.text = str(Global.max_wave) + " wave"

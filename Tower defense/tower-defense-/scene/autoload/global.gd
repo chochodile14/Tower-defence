@@ -1,4 +1,6 @@
 extends Node
+@onready var tuto_on := true
+@onready var Factor := 1
 @onready var wave : int = 0
 @onready var max_wave: int = 7
 @onready var gold = 80

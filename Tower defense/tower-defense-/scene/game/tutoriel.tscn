@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dbgd6qop3rlw1"]
+
+[ext_resource type="Script" uid="uid://bhuivyc2nsynr" path="res://scene/script/tutoriel.gd" id="1_4o8dq"]
+
+[node name="Tutoriel" type="CanvasLayer" unique_id=2089105222]
+layer = 32
+visible = false
+script = ExtResource("1_4o8dq")
+
+[node name="Bas" type="ColorRect" parent="." unique_id=1440103399]
+offset_right = 243.0
+offset_bottom = 169.0
+color = Color(0.09803922, 0.09803922, 0.09803922, 0.47058824)
+
+[node name="Haut" type="ColorRect" parent="." unique_id=573989814]
+offset_right = 243.0
+offset_bottom = 169.0
+color = Color(0.09803922, 0.09803922, 0.09803922, 0.47058824)
+
+[node name="Droit" type="ColorRect" parent="." unique_id=202220353]
+offset_right = 243.0
+offset_bottom = 169.0
+color = Color(0.09803922, 0.09803922, 0.09803922, 0.47058824)
+
+[node name="Gauche" type="ColorRect" parent="." unique_id=1520658207]
+offset_right = 243.0
+offset_bottom = 169.0
+color = Color(0.09803922, 0.09803922, 0.09803922, 0.47058824)
+
+[node name="Boite" type="Panel" parent="." unique_id=1162765955]
+offset_left = 2.0
+offset_top = 929.0
+offset_right = 1919.0
+offset_bottom = 1072.0
+
+[node name="Texte" type="Label" parent="Boite" unique_id=225794461]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 33.0
+
+[node name="Suivant" type="Button" parent="Boite" unique_id=2124801189]
+layout_mode = 0
+offset_left = 1764.0
+offset_top = 87.0
+offset_right = 1897.0
+offset_bottom = 134.0
+text = "Suivant"
+
+[connection signal="pressed" from="Boite/Suivant" to="." method="_on_suivant_pressed"]

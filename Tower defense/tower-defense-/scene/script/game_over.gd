@@ -8,6 +8,8 @@ func _on_restart_pressed() -> void:
 	Global.wave = 0
 	Global.max_wave = 7
 	Global.gold = 80
+	Global.Factor = 1
+	Global.tuto_on = false
 	get_tree().change_scene_to_file("res://scene/game/game.tscn")
 
 
