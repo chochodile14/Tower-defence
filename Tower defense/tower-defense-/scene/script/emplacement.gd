@@ -28,7 +28,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if tour ==null:
 		return
-	elif Global.gold >= tour.valeur_prix_amelio():
+	elif tour.niveau < Tour.NIVEAU_MAX and Global.gold >= tour.valeur_prix_amelio():
 		$PanelUpgrade/Amelio.modulate = Color(0.892, 0.787, 0.0, 1.0)
 	else :
 		$PanelUpgrade/Amelio.modulate = Color(0.144, 0.144, 0.144, 1.0)

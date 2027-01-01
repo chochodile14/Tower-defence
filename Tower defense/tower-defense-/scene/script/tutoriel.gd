@@ -11,6 +11,9 @@ var etapes := [
 var index := 0
 
 func _ready() -> void:
+	if Global.tuto_vu:
+		terminer()
+		return
 	$".".visible = true
 	Engine.time_scale = 0
 	afficher_etape()
@@ -51,6 +54,7 @@ func etape_suivante() -> void:
 	
 
 func terminer() -> void:
+	Global.tuto_vu = true
 	Global.tuto_on = false
 	Global.Factor = 1
 	$".".visible = false

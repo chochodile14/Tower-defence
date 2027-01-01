@@ -1,5 +1,6 @@
 extends Node2D
 func _ready() -> void:
+	Engine.time_scale = 1 # vitesse normale
 	UiSfx.jouer("defaite")
 
 

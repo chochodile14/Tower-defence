@@ -34,7 +34,7 @@ func _ready() -> void:
 			degats = 8
 		Type.RALENTI: 
 			sprit.play("Light")
-			degats = 1.5
+			degats = 1
 
 func _tirer() -> void:
 	var cible = _enemis_en_portee()
@@ -42,10 +42,10 @@ func _tirer() -> void:
 		return
 	match type:
 		Type.SOLO:
-			cible[0].take_dammage(degats)
 			var magicals := magical.instantiate()
 			add_child(magicals)
 			magicals.launch(global_position,cible[0].global_position)
+			_blesser_apres(cible[0], degats, magicals.flight_time)
 			Magicals.append(magicals)
 			Magicals = Magicals.filter(func(e): return is_instance_valid(e))
 			while Magicals.size() > MAX_MAGICAL:
@@ -54,10 +54,10 @@ func _tirer() -> void:
 					vieux.queue_free()
 		Type.ZONE:
 			for c in cible:
-				c.take_dammage(degats)
 				var bombers:= bomber.instantiate()
 				add_child(bombers)
 				bombers.launch(global_position,c.global_position)
+				_blesser_apres(c, degats, bombers.flight_time)
 				Bomber.append(bombers)
 				Bomber = Bomber.filter(func(e): return is_instance_valid(e))
 				while Bomber.size() > MAX_BOMBER:
@@ -81,11 +81,18 @@ func _tirer() -> void:
 #	print("tick | zones: ", portee.get_overlapping_areas(), " | corps: ", portee.get_overlapping_bodies())
 
 
+
+func _blesser_apres(cible, montant, delai):
+	await get_tree().create_timer(delai).timeout
+	if is_instance_valid(cible) and not cible.fini:
+		cible.take_dammage(montant)
+
 func _enemis_en_portee():
 	var liste = []
 	for corps in portee.get_overlapping_areas():
-		if corps.is_in_group("ennemis"):
+		if corps.is_in_group("ennemis") and not corps.fini:
 			liste.append(corps)
+	liste.sort_custom(func(a, b): return a.get_parent().progress > b.get_parent().progress)
 	return liste
 #-------------------------------------------------------------------------------
 #Fonction d'amelio

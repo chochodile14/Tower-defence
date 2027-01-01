@@ -1,5 +1,6 @@
 extends Node
 @onready var tuto_on := true
+var tuto_vu := false 
 @onready var Factor := 1
 @onready var wave : int = 0
 @onready var max_wave: int = 7
@@ -13,6 +14,4 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if wave > max_wave:
-		wave = 0
-		get_tree().change_scene_to_file("res://scene/main/credit.tscn")
+	pass # la victoire est maintenant geree dans game.gd

@@ -5,6 +5,7 @@ extends ScrollContainer
 @onready var margin : MarginContainer = $MarginContainer
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Engine.time_scale = 1 # vitesse normale
 	Global.Factor = 1
 	await get_tree().create_timer(0.01).timeout
 	var tween = create_tween()

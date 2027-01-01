@@ -4,6 +4,7 @@ extends Node2D
 @onready var N_spawn: int = 0
 @onready var N_spawn_Max: int= Global.wave*5+10
 var emplacement_actif = null
+var tout_est_envoye := false
 var ennemys_scenes : Array = [preload("res://scene/ennemies/champi.tscn"),preload("res://scene/ennemies/second_monster.tscn")]
 var boss = preload("res://scene/ennemies/boss.tscn")
 
@@ -23,7 +24,11 @@ func _process(delta: float) -> void:
 	if Global.life <= 0:
 		print("game over")
 		get_tree().change_scene_to_file("res://scene/main/game_over.tscn")
-	if can_spawn:
+	if tout_est_envoye:
+		
+		if Global.life > 0 and get_tree().get_nodes_in_group("ennemis").is_empty():
+			get_tree().change_scene_to_file("res://scene/main/credit.tscn")
+	elif can_spawn:
 		couldown_spawn()
 #-------------------------------------------------------------------------------
 #func spawn respawn and wave
@@ -50,9 +55,12 @@ func couldown_spawn():
 		N_spawn +=1
 		print(N_spawn, " / ", N_spawn_Max)
 		if N_spawn == N_spawn_Max:
-			Global.wave +=1
-			N_spawn = 0
-			N_spawn_Max += Global.wave*5+10
+			if Global.wave == Global.max_wave:
+				tout_est_envoye = true 
+			else:
+				Global.wave +=1
+				N_spawn = 0
+				N_spawn_Max += Global.wave*5+10
 
 #-------------------------------------------------------------------------------
 #func achat de tour
